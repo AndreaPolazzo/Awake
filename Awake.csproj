@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8 ships with Windows 10 and 11: tiny exe, nothing to install -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Awake</AssemblyName>
+    <RootNamespace>Awake</RootNamespace>
+    <ApplicationIcon>Awake.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Bump this to ship a new Release -->
+    <Version>1.0.0</Version>
+
+    <Product>Awake</Product>
+    <Company>Andrea Polazzo</Company>
+    <Copyright>© 2026 Andrea Polazzo</Copyright>
+    <Description>Keeps your Windows PC awake from the system tray</Description>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Management" />
+  </ItemGroup>
+
+</Project>
