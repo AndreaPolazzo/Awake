@@ -67,6 +67,16 @@ Filename: "{cmd}"; Parameters: "/c taskkill /im Awake.exe /f"; Flags: runhidden;
 Type: filesandordirs; Name: "{app}"
 
 [Code]
+// Awake is a tray app with no window, so Restart Manager can't always close it: stop it before copying
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Code: Integer;
+begin
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/im Awake.exe /f', '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Sleep(500);
+  Result := '';
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usPostUninstall then
