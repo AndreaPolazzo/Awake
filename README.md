@@ -7,7 +7,7 @@
 **Keep your PC awake. One click, right from the tray.**
 
 A tiny system tray app that stops Windows from going to sleep<br>
-for as long as you want: one click on the eye and that's it.
+for as long as you want: one click on the pill and that's it.
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)](#requirements)
 [![C#](https://img.shields.io/badge/C%23-WinForms-512BD4?logo=dotnet&logoColor=white)](Awake.cs)
@@ -33,7 +33,7 @@ On Windows you have to dig into *Settings → System → Power*, change the slee
 
 ## 🚀 Features
 
-- **One click** on the tray icon: awake ↔ normal
+- **One click** on the tray icon: awake ↔ normal (half amber pill = awake)
 - **Sessions**: indefinitely, 15 / 30 minutes, 1 / 2 / 4 / 8 hours
 - **While an app is running**: stays awake until that program closes (a render, a download, a game)
 - **Keep display on** toggle: keep only the system awake, or the screen too
@@ -55,7 +55,7 @@ On Windows you have to dig into *Settings → System → Power*, change the slee
    click **More info → Run anyway**
 
 > [!TIP]
-> Windows may hide new tray icons under the **^** arrow: drag the eye onto the taskbar to keep it visible.
+> Windows may hide new tray icons under the **^** arrow: drag the pill onto the taskbar to keep it visible.
 
 ### Portable
 
@@ -83,7 +83,7 @@ Awake tells you itself when a new version is out and replaces its own `.exe` in 
 ### Uninstalling
 
 - **Installer**: *Settings → Apps → Installed apps → Awake → Uninstall*. Settings and the login entry are removed too.
-- **Portable**: right-click the eye → turn off **Launch at login** → **Quit**, then delete `Awake.exe` (and optionally the registry key `HKEY_CURRENT_USER\Software\Awake`).
+- **Portable**: right-click the pill → turn off **Launch at login** → **Quit**, then delete `Awake.exe` (and optionally the registry key `HKEY_CURRENT_USER\Software\Awake`).
 
 ### Requirements
 

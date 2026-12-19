@@ -191,8 +191,20 @@ namespace Awake
             catch { return false; }
         }
 
-        /// An eye: open when awake, closed when the PC is free to sleep.
-        public static Icon Eye(bool open, bool timed, int size)
+        static readonly Color Amber = Color.FromArgb(255, 184, 48);      // same as the app icon
+        static readonly Color TimerBlue = Color.FromArgb(124, 140, 255);  // session with an end
+
+        static GraphicsPath Capsule(float x, float y, float w, float h)
+        {
+            var p = new GraphicsPath();
+            p.AddArc(x, y, h, h, 90, 180);
+            p.AddArc(x + w - h, y, h, h, 270, 180);
+            p.CloseFigure();
+            return p;
+        }
+
+        /// A capsule: outline when the PC is free to sleep, half amber when it's kept awake.
+        public static Icon Pill(bool active, bool timed, int size)
         {
             var fg = LightTaskbar() ? Color.FromArgb(28, 28, 28) : Color.White;
             using (var bmp = new Bitmap(size, size))
@@ -200,44 +212,39 @@ namespace Awake
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                float s = size, w = Math.Max(1.5f, s / 11f);
-                float l = s * 0.06f, r = s * 0.94f, cy = s * 0.5f;
+                float s = size, w = Math.Max(1.5f, s / 12f);
+                float L = s * 0.90f, H = s * 0.40f;
 
-                using (var pen = new Pen(fg, w) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+                var state = g.Save();
+                g.TranslateTransform(s / 2, s / 2);
+                g.RotateTransform(-35);
+                float x = -L / 2 + w / 2, y = -H / 2 + w / 2, cw = L - w, ch = H - w;
+                using (var cap = Capsule(x, y, cw, ch))
+                using (var pen = new Pen(fg, w) { LineJoin = LineJoin.Round })
                 {
-                    if (open)
+                    if (active)
                     {
-                        using (var path = new GraphicsPath())
-                        {
-                            path.AddBezier(l, cy, s * 0.30f, s * 0.10f, s * 0.70f, s * 0.10f, r, cy);
-                            path.AddBezier(r, cy, s * 0.70f, s * 0.90f, s * 0.30f, s * 0.90f, l, cy);
-                            g.DrawPath(pen, path);
-                        }
-                        float pr = s * 0.17f;
-                        using (var b = new SolidBrush(fg)) g.FillEllipse(b, s / 2 - pr, cy - pr, pr * 2, pr * 2);
-                        if (timed) // small amber dot: session with an end
-                        {
-                            float d = s * 0.36f;
-                            using (var clear = new SolidBrush(Color.Transparent))
-                            {
-                                g.CompositingMode = CompositingMode.SourceCopy;
-                                g.FillEllipse(clear, s - d - s * 0.06f, s - d - s * 0.06f, d + s * 0.12f, d + s * 0.12f);
-                                g.CompositingMode = CompositingMode.SourceOver;
-                            }
-                            using (var b = new SolidBrush(Color.FromArgb(255, 176, 32))) g.FillEllipse(b, s - d, s - d, d, d);
-                        }
+                        g.SetClip(new RectangleF(0, -H, L, H * 2));
+                        using (var b = new SolidBrush(Amber)) g.FillPath(b, cap);
+                        g.ResetClip();
                     }
-                    else
-                    {
-                        g.DrawBezier(pen, l, s * 0.42f, s * 0.30f, s * 0.78f, s * 0.70f, s * 0.78f, r, s * 0.42f);
-                        foreach (var x in new[] { 0.28f, 0.5f, 0.72f })
-                        {
-                            float y0 = x == 0.5f ? s * 0.69f : s * 0.64f;
-                            float dx = (x - 0.5f) * s * 0.25f;
-                            g.DrawLine(pen, s * x, y0, s * x + dx, y0 + s * 0.17f);
-                        }
-                    }
+                    g.DrawPath(pen, cap);
+                    g.DrawLine(pen, 0, y, 0, y + ch);
                 }
+                g.Restore(state);
+
+                if (timed) // small blue dot: session with an end
+                {
+                    float d = s * 0.36f;
+                    using (var clear = new SolidBrush(Color.Transparent))
+                    {
+                        g.CompositingMode = CompositingMode.SourceCopy;
+                        g.FillEllipse(clear, s - d - s * 0.06f, s - d - s * 0.06f, d + s * 0.12f, d + s * 0.12f);
+                        g.CompositingMode = CompositingMode.SourceOver;
+                    }
+                    using (var b = new SolidBrush(TimerBlue)) g.FillEllipse(b, s - d, s - d, d, d);
+                }
+
                 IntPtr h = bmp.GetHicon();
                 var icon = (Icon)Icon.FromHandle(h).Clone();
                 DestroyIcon(h);
@@ -360,9 +367,9 @@ namespace Awake
         {
             iconOff?.Dispose(); iconOn?.Dispose(); iconTimed?.Dispose();
             int size = SystemInformation.SmallIconSize.Width;
-            iconOff = Icons.Eye(false, false, size);
-            iconOn = Icons.Eye(true, false, size);
-            iconTimed = Icons.Eye(true, true, size);
+            iconOff = Icons.Pill(false, false, size);
+            iconOn = Icons.Pill(true, false, size);
+            iconTimed = Icons.Pill(true, true, size);
         }
 
         // ---- session control
