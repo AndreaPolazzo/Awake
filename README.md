@@ -4,7 +4,7 @@
 
 # Awake
 
-**Keep your PC awake. Amphetamine style, for Windows.**
+**Keep your PC awake. One click, right from the tray.**
 
 A tiny system tray app that stops Windows from going to sleep<br>
 for as long as you want: one click on the eye and that's it.
@@ -22,7 +22,7 @@ for as long as you want: one click on the eye and that's it.
 
 ## ✨ Why
 
-On a Mac there's [Amphetamine](https://apps.apple.com/app/amphetamine/id937984704): one click in the menu bar and the Mac stays awake.
+Sometimes you just need the PC to stay on: a long download, a render, a presentation, a remote session.
 On Windows you have to dig into *Settings → System → Power*, change the sleep timeout, and then remember to change it back.
 
 **Awake** puts that switch in the system tray. Your power settings are never touched: when the session ends, Windows goes back to behaving exactly as before.
