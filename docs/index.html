@@ -181,8 +181,9 @@ footer .links{display:flex;gap:20px}
 .winmenu .sep{height:1px;background:rgba(255,255,255,.09);margin:4px 6px}
 
 /* pill icon states */
-.pill .fill,.pill .dot{transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
-.pill[data-s="off"] .fill{opacity:0;transform:scaleX(.2)}
+.pill .fill,.pill .outline,.pill .dot{transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
+.pill[data-s="off"] .fill{opacity:0;transform:scale(.6)}
+.pill:not([data-s="off"]) .outline{opacity:0}
 .pill .dot{opacity:0;transform:scale(0)}
 .pill[data-s="timed"] .dot{opacity:1;transform:scale(1)}
 
@@ -245,7 +246,7 @@ footer .links{display:flex;gap:20px}
 <section id="states" class="scene" data-scene>
   <div class="sticky">
     <div class="section-kicker">The pill tells you everything</div>
-    <h2 class="section-title">Half full, PC awake.</h2>
+    <h2 class="section-title">Solid pill, PC awake.</h2>
 
     <div class="desktop" id="desktop">
       <div class="desk-body">
@@ -281,9 +282,10 @@ footer .links{display:flex;gap:20px}
           <div class="tray-btn me" aria-label="Awake">
             <svg class="pill" id="trayPill" data-s="off" viewBox="0 0 24 24">
               <g transform="rotate(-35 12 12)">
-                <path class="fill" d="M12 7.4 H17.3 A4.6 4.6 0 0 1 17.3 16.6 H12 Z" fill="#ffb830"/>
-                <rect x="1.5" y="7.4" width="21" height="9.2" rx="4.6" fill="none" stroke="#fff" stroke-width="1.9"/>
-                <path d="M12 7.4 V16.6" stroke="#fff" stroke-width="1.9"/>
+                <g class="outline"><rect x="1.5" y="7.4" width="21" height="9.2" rx="4.6" fill="none" stroke="#fff" stroke-width="1.9"/>
+                <path d="M12 7.4 V16.6" stroke="#fff" stroke-width="1.9"/></g>
+                <g class="fill"><path d="M11.5 7 H5.6 A5 5 0 0 0 5.6 17 H11.5 Z" fill="#fff"/>
+                <path d="M12.5 7 H18.4 A5 5 0 0 1 18.4 17 H12.5 Z" fill="#ffb830"/></g>
               </g>
               <g class="dot"><circle cx="19.8" cy="19.8" r="5.6" fill="#262636"/><circle cx="19.8" cy="19.8" r="4.3" fill="#7c8cff"/></g>
             </svg>
@@ -426,8 +428,8 @@ footer .links{display:flex;gap:20px}
   const desc = $('#stateDesc'), mStatus = $('#mStatus'), mEnd = $('#mEnd'), mStart = $('#mStart'), mTrig = $('#mTrig');
   const menu = $('#winmenu');
   const STATES = [
-    { s: 'off',   status: 'Inactive',                 hl: mStart, text: '<b>Empty pill.</b> Windows sleeps as usual, with your normal power settings.' },
-    { s: 'on',    status: 'Active',                   hl: null,   text: '<b>Half amber.</b> Awake until you click it again.' },
+    { s: 'off',   status: 'Inactive',                 hl: mStart, text: '<b>Outline.</b> Windows sleeps as usual, with your normal power settings.' },
+    { s: 'on',    status: 'Active',                   hl: null,   text: '<b>Solid pill.</b> Awake until you click it again.' },
     { s: 'timed', status: 'Active · 42 min left',     hl: null,   text: '<b>Blue dot:</b> a session with an end. 15 minutes, 2 hours, or until an app closes.' },
     { s: 'on',    status: 'Active · by trigger',      hl: mTrig,  text: '<b>By trigger:</b> it turned on by itself because you plugged in the charger and the monitor.' },
   ];

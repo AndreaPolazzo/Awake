@@ -12,7 +12,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
 
     <!-- Bump this to ship a new Release -->
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
 
     <Product>Awake</Product>
     <Company>Andrea Polazzo</Company>

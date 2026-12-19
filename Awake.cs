@@ -203,7 +203,7 @@ namespace Awake
             return p;
         }
 
-        /// A capsule: outline when the PC is free to sleep, half amber when it's kept awake.
+        /// A capsule: outline when the PC is free to sleep, solid (like the app icon) when it's kept awake.
         public static Icon Pill(bool active, bool timed, int size)
         {
             var fg = LightTaskbar() ? Color.FromArgb(28, 28, 28) : Color.White;
@@ -219,17 +219,30 @@ namespace Awake
                 g.TranslateTransform(s / 2, s / 2);
                 g.RotateTransform(-35);
                 float x = -L / 2 + w / 2, y = -H / 2 + w / 2, cw = L - w, ch = H - w;
-                using (var cap = Capsule(x, y, cw, ch))
-                using (var pen = new Pen(fg, w) { LineJoin = LineJoin.Round })
+                if (active)
                 {
-                    if (active)
+                    // solid capsule like the app icon: left half fg, right half amber, thin transparent seam
+                    using (var cap = Capsule(-L / 2, -H / 2, L, H))
                     {
+                        g.SetClip(new RectangleF(-L, -H, L, H * 2));
+                        using (var b = new SolidBrush(fg)) g.FillPath(b, cap);
                         g.SetClip(new RectangleF(0, -H, L, H * 2));
                         using (var b = new SolidBrush(Amber)) g.FillPath(b, cap);
                         g.ResetClip();
                     }
-                    g.DrawPath(pen, cap);
-                    g.DrawLine(pen, 0, y, 0, y + ch);
+                    g.CompositingMode = CompositingMode.SourceCopy;
+                    using (var seam = new Pen(Color.Transparent, Math.Max(1f, s / 22f)))
+                        g.DrawLine(seam, 0, -H, 0, H);
+                    g.CompositingMode = CompositingMode.SourceOver;
+                }
+                else
+                {
+                    using (var cap = Capsule(x, y, cw, ch))
+                    using (var pen = new Pen(fg, w) { LineJoin = LineJoin.Round })
+                    {
+                        g.DrawPath(pen, cap);
+                        g.DrawLine(pen, 0, y, 0, y + ch);
+                    }
                 }
                 g.Restore(state);
 

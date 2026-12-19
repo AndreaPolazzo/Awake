@@ -33,7 +33,7 @@ On Windows you have to dig into *Settings → System → Power*, change the slee
 
 ## 🚀 Features
 
-- **One click** on the tray icon: awake ↔ normal (half amber pill = awake)
+- **One click** on the tray icon: awake ↔ normal (solid pill = awake)
 - **Sessions**: indefinitely, 15 / 30 minutes, 1 / 2 / 4 / 8 hours
 - **While an app is running**: stays awake until that program closes (a render, a download, a game)
 - **Keep display on** toggle: keep only the system awake, or the screen too
