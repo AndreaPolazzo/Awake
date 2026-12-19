@@ -43,22 +43,24 @@ On Windows you have to dig into *Settings → System → Power*, change the slee
 - **5 languages**: follows your Windows language (English, Italiano, Español, Français, Deutsch)
 - **Updates itself**: checks GitHub Releases and offers to install the new version
 - **Doesn't change your power plan**, needs no admin rights
-- **Tiny**: a single ~80 KB `.exe`, no installer, nothing to install (uses the .NET Framework already in Windows)
+- **Tiny**: a ~80 KB app, with a no-admin installer or as a single portable `.exe` (uses the .NET Framework already in Windows)
 
 ## 📦 Install
 
-### Download (recommended)
+### Installer (recommended)
 
-1. Download **[`Awake.exe`](https://github.com/AndreaPolazzo/Awake/releases/latest/download/Awake.exe)** from the latest [Release](https://github.com/AndreaPolazzo/Awake/releases/latest)
-2. Put it wherever you like (e.g. `%LOCALAPPDATA%\Programs\Awake\`) and double-click it
+1. Download **[`AwakeSetup.exe`](https://github.com/AndreaPolazzo/Awake/releases/latest/download/AwakeSetup.exe)** from the latest [Release](https://github.com/AndreaPolazzo/Awake/releases/latest)
+2. Run it: no admin rights needed, it installs to `%LOCALAPPDATA%\Programs\Awake` and adds Awake to the Start menu
 3. The first time, SmartScreen may warn you because the app isn't code-signed:
    click **More info → Run anyway**
 
 > [!TIP]
-> Right-click the eye and turn on **Launch at login** to keep it always running.
 > Windows may hide new tray icons under the **^** arrow: drag the eye onto the taskbar to keep it visible.
 
-A `Awake.zip` with the same `.exe` is also attached to every Release.
+### Portable
+
+Prefer no installer? Download **[`Awake.exe`](https://github.com/AndreaPolazzo/Awake/releases/latest/download/Awake.exe)**, put it in a folder of your choice and run it.
+Turn on **Launch at login** from its menu. A `Awake.zip` with the same `.exe` is also attached to every Release.
 
 ### Build from source
 
@@ -80,9 +82,8 @@ Awake tells you itself when a new version is out and replaces its own `.exe` in 
 
 ### Uninstalling
 
-1. Right-click the eye → turn off **Launch at login** → **Quit**
-2. Delete `Awake.exe`
-3. Optional: delete the registry key `HKEY_CURRENT_USER\Software\Awake` (settings)
+- **Installer**: *Settings → Apps → Installed apps → Awake → Uninstall*. Settings and the login entry are removed too.
+- **Portable**: right-click the eye → turn off **Launch at login** → **Quit**, then delete `Awake.exe` (and optionally the registry key `HKEY_CURRENT_USER\Software\Awake`).
 
 ### Requirements
 
@@ -136,6 +137,7 @@ Awake/
 ├── app.manifest      # per-monitor DPI, no admin
 ├── Awake.ico         # app icon
 ├── build.ps1         # build, install, launch (-CI: create dist\Awake.exe and zip)
+├── installer.iss     # Inno Setup script for AwakeSetup.exe
 ├── .github/workflows # automated builds and Releases
 ├── docs/             # website (GitHub Pages)
 └── assets/           # README images
@@ -143,7 +145,7 @@ Awake/
 
 ### Releases
 
-Every push to `main` builds the app on a GitHub-hosted Windows runner and publishes the Release `v<version>` with the `.exe` and the zip.
+Every push to `main` builds the app on a GitHub-hosted Windows runner and publishes the Release `v<version>` with the installer, the portable `.exe` and the zip.
 To ship a new version, bump `<Version>` in `Awake.csproj`.
 
 ## ❓ FAQ
@@ -186,7 +188,7 @@ Some docks and DisplayLink adapters don't report the connection type. In that ca
 
 ## 🗺️ Roadmap
 
-- [x] Prebuilt Releases (`.exe`)
+- [x] Prebuilt Releases (installer + portable `.exe`)
 - [x] Triggers: charger, external display, audio device
 - [ ] More triggers: Wi-Fi network, CPU/network activity, time of day
 - [ ] Custom session length
